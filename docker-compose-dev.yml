@@ -25,6 +25,8 @@ services:
       context: ./frontend
       dockerfile: Dockerfile.dev
     container_name: drive-quest-dev-frontend
+    env_file:
+      - ./frontend/.env
     volumes:
       - ./frontend/src:/app/src
     ports:
