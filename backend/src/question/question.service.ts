@@ -43,7 +43,7 @@ export class QuestionService {
     });
     const countAnswered = await this.prisma.question.count({
       where: {
-        ... whereParams,
+        ...whereParams,
         answers: {
           some: {
             userAnswers: {
