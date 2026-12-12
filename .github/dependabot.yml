@@ -1,0 +1,106 @@
+# Dependency updates.
+#
+# Monthly and grouped, so a month is one dev PR and one production PR for both
+# apps plus the majors, instead of a dozen PRs each running CI. Each new
+# version waits out a cooldown first (7 days, 14 for a major): a hijacked
+# release is usually spotted and pulled within days, and a minor or patch
+# merges itself once CI is green (dependabot-auto-merge.yml). Security updates
+# skip the schedule and the cooldown and arrive at once, grouped.
+version: 2
+
+updates:
+  # Two separate npm projects, no workspace: one entry, so they share the
+  # groups and arrive as one PR.
+  - package-ecosystem: npm
+    directories:
+      - '/backend'
+      - '/frontend'
+    schedule:
+      interval: monthly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      dev-tooling:
+        dependency-type: development
+        patterns: ['*']
+        update-types: [minor, patch]
+      production-minor-patch:
+        dependency-type: production
+        patterns: ['*']
+        update-types: [minor, patch]
+      # Security fixes arrive at once, regardless of schedule and cooldown;
+      # grouped, so a burst of advisories is one PR, not five CI runs.
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  # Actions are pinned to major tags, so this mostly catches a new major.
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: monthly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Warsaw
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      github-actions:
+        patterns: ['*']
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  # The dev images (Dockerfile.dev in each app).
+  - package-ecosystem: docker
+    directories:
+      - '/backend'
+      - '/frontend'
+    schedule:
+      interval: monthly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Warsaw
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      dockerfiles:
+        patterns: ['*']
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+    ignore:
+      # Node majors move CI, the deploy and the dev images together, by hand;
+      # Dependabot also offers odd, non-LTS majors.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+
+  # The dev stack (docker-compose-dev.yml).
+  - package-ecosystem: docker-compose
+    directory: '/'
+    schedule:
+      interval: monthly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Warsaw
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      docker-compose:
+        patterns: ['*']
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+    ignore:
+      # A Postgres major won't start on the previous major's data in the
+      # `database` volume without a dump and restore.
+      - dependency-name: postgres
+        update-types: ['version-update:semver-major']
