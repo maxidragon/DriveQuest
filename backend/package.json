@@ -34,14 +34,14 @@
     "@nestjs/platform-express": "^10.4.22",
     "@prisma/client": "^5.11.0",
     "class-transformer": "^0.5.1",
-    "class-validator": "^0.14.1",
+    "class-validator": "^0.15.1",
     "dotenv": "^16.4.5",
-    "js-sha512": "^0.9.0",
+    "js-sha512": "^0.10.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "read-excel-file": "^5.8.8",
-    "reflect-metadata": "^0.1.13",
-    "rxjs": "^7.8.1"
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@nestjs/cli": "^10.0.0",
