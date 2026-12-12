@@ -37,7 +37,7 @@
     "vite-plugin-pwa": "^0.19.8"
   },
   "devDependencies": {
-    "@types/node": "^20.11.28",
+    "@types/node": "^26.6.11",
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.21",
     "@types/video-react": "^0.15.6",
