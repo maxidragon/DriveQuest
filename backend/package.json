@@ -39,7 +39,7 @@
     "js-sha512": "^0.10.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
-    "read-excel-file": "^5.8.8",
+    "read-excel-file": "^9.3.20",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
